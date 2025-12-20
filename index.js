@@ -76,7 +76,7 @@ async function run() {
     // user Create
     app.post("/user", async (req, res) => {
       const newUser = req.body;
-      newUser.role = "user";
+      newUser.role = "citizen";
       newUser.createdAt = new Date();
       const email = newUser.email;
       const userExists = await userRoleCollection.findOne({ email });
@@ -84,6 +84,13 @@ async function run() {
         return res.send({ message: "user Exists" });
       }
       const result = await userRoleCollection.insertOne(newUser);
+      res.send(result);
+    });
+
+    // get single user
+    app.get("/user", async (req, res) => {
+      const email = req.query.email;
+      const result = await userRoleCollection.findOne({ email });
       res.send(result);
     });
 
